@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1010">
+  <meta name="description" content="Una competencia amistosa de portafolios de acciones.">
+  <title>La Bolsa Club — La liga de los que invierten</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="La Bolsa Club, inicio"><span class="brand-mark">↗</span><span>LA BOLSA<span class="brand-light"> CLUB</span><small>FANTASY STOCK LEAGUE</small></span></a>
+      <div class="top-actions"><span class="season"><span class="live-dot"></span> TEMPORADA 01</span><button class="button button-outline" id="account-button">Crear asignación <span>↗</span></button></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="spark">✳</span> CUATRO AMIGOS. UN MERCADO.</div>
+        <h1>Que gane la<br><span>mejor cartera.</span></h1>
+        <p>Cuatro estrategias, un año y mucho de qué hablar.<br class="desktop"> Sigue la competencia acción por acción.</p>
+        <div class="hero-meta"><span><strong>$100,000</strong> MXN virtuales</span><i></i><span><strong>8</strong> acciones por jugador</span><i></i><span><strong>1</strong> año para ganar</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-label label-one"><span>✦</span> EL MERCADO NO ESPERA</div>
+        <div class="art-chart"><div class="art-chart-top"><span>THE LONG GAME</span><span>✳</span></div><svg viewBox="0 0 310 140" preserveAspectRatio="none"><defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b6f35d" stop-opacity=".28"/><stop offset="1" stop-color="#b6f35d" stop-opacity="0"/></linearGradient></defs><path d="M0 125 L34 104 L61 112 L92 80 L124 92 L155 58 L184 67 L215 35 L244 47 L278 15 L310 4 L310 140 L0 140Z" fill="url(#fade)"/><path d="M0 125 L34 104 L61 112 L92 80 L124 92 L155 58 L184 67 L215 35 L244 47 L278 15 L310 4" fill="none" stroke="#c3fa70" stroke-width="3"/></svg><div class="art-chart-bottom"><span>CONVICTION OVER NOISE</span><span>↗</span></div></div>
+        <div class="art-label label-two">BUENAS DECISIONES <span>↗</span></div>
+      </div>
+    </section>
+
+    <div class="ticker-strip"><span>THE GAME IS ON</span><b>✳</b><span>PIENSA A LARGO PLAZO</span><b>✳</b><span>NO HAY BOLA DE CRISTAL</span><b>✳</b><span>QUE HABLEN LOS NÚMEROS</span><b>✳</b><span>THE GAME IS ON</span></div>
+
+    <section class="competition">
+      <div class="section-heading">
+        <div><div class="eyebrow muted"><span class="green-dot"></span> EL TABLERO</div><h2>La tabla de posiciones<span class="period">.</span></h2><p>El mercado pone las reglas. Ellos ponen la estrategia.</p></div>
+        <div class="update-note"><span class="live-dot"></span><span id="update-label">Cargando competencia</span></div>
+      </div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div class="dashboard">
+        <div class="ranking-panel">
+          <div class="panel-top"><span>RANKING GENERAL</span><span>RENDIMIENTO TOTAL <span class="sort-arrow">↓</span></span></div>
+          <div id="ranking" class="ranking"><div class="loading">Cargando el tablero...</div></div>
+          <div class="panel-bottom"><span>✳</span> Los rendimientos se calculan en la moneda original de cada acción.</div>
+        </div>
+        <aside class="side-column">
+          <div class="chart-panel">
+            <div class="panel-heading"><div><span class="overline">EL MERCADO HABLA</span><h3>La carrera</h3></div><span class="chart-icon">↗</span></div>
+            <p>Rendimiento acumulado</p>
+            <div id="chart" class="chart"></div>
+            <div class="chart-caption"><span>COMPARATIVA</span><span>VS. INVERSIÓN INICIAL</span></div>
+          </div>
+          <div class="rules-card"><div class="rules-icon">✳</div><div><h3>La estrategia importa.</h3><p>Ocho acciones, un solo cambio. Cada decisión cuenta en esta carrera a largo plazo.</p><button id="rules-button" class="text-button">Conoce las reglas <span>↗</span></button></div></div>
+        </aside>
+      </div>
+    </section>
+    <section class="bottom-banner"><span>HECHO PARA EL LARGO PLAZO</span><strong>Menos ruido. Más estrategia. <span>↗</span></strong><span>EST. TEMPORADA 01</span></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span>© LA BOLSA CLUB <span class="footer-star">✳</span> UNA LIGA ENTRE AMIGOS</span><span>Competencia de entretenimiento con dinero virtual. No constituye asesoría financiera.</span></div></footer>
+
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-shell"><button class="close-button" id="close-modal" aria-label="Cerrar">×</button><div id="modal-content"></div></div></dialog>
+</body>
+</html>
