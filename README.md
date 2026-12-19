@@ -1,45 +1,63 @@
 # La Bolsa Club
 
-Sitio estático para una competencia virtual de portafolios. No requiere cuentas, servidor propio ni base de datos. Los jugadores descargan sus distribuciones; el administrador las incorpora al repositorio y GitHub Actions procesa y publica los resultados en GitHub Pages.
+Competencia amistosa de portafolios de acciones a **1 año** entre **Sari, Arturo, Diego y Beto**, con el **S&P 500 (`VOO`)** como punto de referencia.
 
-## Publicar en GitHub Pages
+El sitio ya está desplegado en **GitHub Pages**:
+- **Tablero en vivo:** https://lopez12.github.io/bolsa_club/
+- **Repositorio:** https://github.com/lopez12/bolsa_club
 
-1. Crea un repositorio en GitHub y sube estos archivos a su rama principal. GitHub Pages debe estar disponible para el repositorio y su plan.
-2. En **Settings → Pages → Build and deployment**, selecciona **GitHub Actions** como fuente.
-3. En **Settings → Actions → General → Workflow permissions**, habilita escritura para `GITHUB_TOKEN` si el repositorio o la organización no la permite. Las reglas de protección de la rama deben permitir a GitHub Actions crear commits en ella; no desactives protecciones sin evaluar sus consecuencias.
-4. En **Actions**, ejecuta el workflow **Actualizar y publicar La Bolsa Club** mediante **Run workflow**, o espera a que se ejecute después de subir los archivos. El enlace publicado aparece en el paso de despliegue. Si falla, consulta el registro del workflow y corrige el error antes de reintentarlo.
+No requiere cuentas, servidor propio ni base de datos. Los jugadores generan su distribución en un archivo JSON y GitHub Actions procesa y publica los resultados automáticamente.
 
-El workflow corre al actualizar la rama principal, manualmente y cada 15 minutos. GitHub puede retrasar o incluso saltarse ejecuciones programadas y Yahoo puede limitar o rechazar solicitudes; no se garantiza actualización en tiempo real. La fecha «Actualizado» indica cuándo se generó el tablero, no la hora de cada cotización.
+## Reglas rápidas
 
-## Flujo para jugadores y administrador
+- **Presupuesto virtual:** `$100,000 MXN` por participante (y para el benchmark `VOO`).
+- **Distribución:** 8 acciones asignadas en el draft, entre **5% y 30%** cada una (máximo 2 decimales) y exactamente **100%** en total.
+- **Rebalanceo único:** cada participante puede redistribuir su portafolio **una sola vez** durante la temporada. El nuevo reparto parte del valor total actual sin reiniciar el rendimiento.
+- **Moneda y precios:** cada acción se mide por su cambio porcentual en su moneda original (`USD` o `MXN`), aplicado directamente al monto virtual en MXN. No incluye dividendos ni tipo de cambio.
+- **Duración:** 365 días a partir del procesamiento de la primera asignación inicial (que también activa `VOO`).
 
-1. El jugador abre la página, elige **Crear asignación**, selecciona su nombre y distribuye el presupuesto. La interfaz exige 8 acciones, entre 5% y 30% por acción y exactamente 100% en total.
-2. Descarga el archivo JSON y se lo envía al administrador, o abre un PR para añadirlo a `submissions` sin cambiar su nombre. Descargarlo o abrir el PR **no** aplica el cambio.
-3. El administrador revisa que venga del jugador correcto y lo sube, sin cambiar su nombre, a la carpeta `submissions` de la rama principal. Ejemplo: `submissions/Sari-initial.json`. Solo el administrador debe tener permisos de escritura; no hay autenticación de jugadores.
-4. El workflow valida nuevamente el archivo y obtiene precios. Si todo es correcto guarda un registro en `data/history.json` y publica el tablero. Verifica que la ejecución haya terminado correctamente. Si falla, no se acepta la solicitud ni se publican precios inventados: corrige el problema y ejecuta el workflow de nuevo.
-5. Para el único rebalanceo, el jugador vuelve a crear su distribución desde su portafolio y envía el archivo `Sari-rebalance.json` (o el nombre correspondiente). El administrador lo sube de la misma manera. El valor total anterior se calcula con los mismos precios que sirven como nueva base.
+## Cómo participar (jugadores)
 
-Sube cada archivo después de que el anterior se haya procesado correctamente. No modifiques, renombres ni elimines archivos ya procesados ni edites el historial: el sistema verifica el contenido de cada solicitud y detiene la publicación si cambia. El historial y los archivos subidos son públicos en un repositorio público, así que no incluyas información privada.
+1. Abre el [tablero en vivo](https://lopez12.github.io/bolsa_club/).
+2. Haz clic en **Crear asignación**, elige tu nombre y entra a tu portafolio.
+3. Reparte el **100%** entre tus 8 acciones (5%–30% por acción) y descarga el archivo JSON:
+   - Primera asignación: `<Nombre>-initial.json` (ej. `Sari-initial.json`).
+   - Único rebalanceo: `<Nombre>-rebalance.json` (ej. `Sari-rebalance.json`).
+4. Envía ese archivo al administrador (o abre un Pull Request agregándolo a `submissions/` sin cambiar su nombre). **Descargar el archivo o abrir el PR no aplica el cambio.**
 
-## Fechas y precios
+## Cómo procesar asignaciones (administrador)
 
-La fecha del commit que agrega cada archivo queda registrada como referencia; **los precios y el inicio efectivo se fijan cuando GitHub Actions procesa exitosamente el archivo**, no cuando se descarga ni necesariamente en el instante exacto de la subida. GitHub puede tardar en ejecutar la tarea o el proveedor puede fallar. Un reintento usa los precios disponibles al reintentar, no finge recuperar una cotización histórica del instante de subida. Si un retraso no es aceptable, revisa la ejecución antes de dar por iniciada la competencia.
+1. Verifica que el archivo provenga del jugador correcto y súbelo **sin cambiar su nombre** a la carpeta `submissions/` en la rama principal (`main`).
+2. Al hacer push a la rama principal, el workflow **Actualizar y publicar La Bolsa Club** se ejecuta automáticamente:
+   - Valida el archivo y las reglas (`python -m unittest -v`).
+   - Obtiene precios desde Yahoo Finance (`market.py`).
+   - Registra el snapshot en `data/history.json` y republica GitHub Pages.
+3. Confirma en la pestaña **Actions** que la ejecución haya terminado en verde.
 
-El primer archivo inicial procesado fija también VOO y arranca una temporada de 365 días. Después se rechazan asignaciones y rebalanceos. Para el resultado final se utiliza el último cierre diario anterior al día UTC del vencimiento. Cada posición conserva su precio y fecha de mercado; las fechas de procesamiento y de incorporación están en el historial.
+**Importante:**
+- Sube cada archivo **después** de que el anterior se haya procesado correctamente.
+- No modifiques, renombres ni elimines archivos ya procesados ni edites `data/history.json`: el sistema valida su hash SHA-256 y detiene la publicación si cambia.
+- Al ser un repositorio público, no subas información privada.
 
-Los precios provienen de Yahoo Finance en su moneda original, sin conversión cambiaria ni dividendos. El servicio no es oficial y puede dejar de funcionar, limitar solicitudes o retirar símbolos. Si falta una cotización durante una actualización, el tablero indica el error y no calcula el valor de ese portafolio.
+## Actualizaciones, fechas y precios
 
-## Probar localmente
+- **Automatización:** GitHub Actions actualiza y republica el tablero en cada push a `main`, manualmente (`workflow_dispatch`) y de forma programada cada 15 minutos. GitHub puede retrasar u omitir ejecuciones programadas.
+- **Fecha de entrada efectiva:** la fecha del commit queda como referencia, pero **los precios y el inicio efectivo se fijan cuando GitHub Actions procesa el archivo**, no cuando el jugador lo descarga.
+- **Cierre de temporada:** al cumplirse los 365 días desde el inicio de `VOO`, se rechazan nuevas asignaciones/rebalanceos y se usa el último cierre diario anterior al día UTC del vencimiento.
+- **Cotizaciones:** provienen de Yahoo Finance (servicio no oficial que puede limitar o fallar). La etiqueta «Actualizado» indica cuándo se generó el tablero, no la hora exacta de cada cotización. Si falta un precio, se muestra un aviso y no se inventan valores.
 
-Requiere Python 3.11 o posterior. Para construir el sitio vacío y verlo:
+## Desarrollo local
+
+Requiere Python 3.11 o posterior:
 
 ```powershell
+python -m unittest -v
 python build_site.py
 python -m http.server 8000 --directory _site
 ```
 
-Abre `http://127.0.0.1:8000`. Los archivos de solicitudes deben estar en un commit de Git para que el generador pueda registrar su incorporación. Para validar las reglas ejecuta `python -m unittest -v`.
+Abre `http://127.0.0.1:8000` en el navegador. Los archivos de `submissions/` deben estar en un commit de Git para que `build_site.py` registre su fecha de incorporación.
 
-Si existe una base SQLite de una versión anterior, no se importa automáticamente; consérvala como respaldo y no la subas al repositorio.
+---
 
 Competencia de entretenimiento con dinero virtual. No constituye asesoría financiera.
