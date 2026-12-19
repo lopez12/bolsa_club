@@ -14,7 +14,7 @@ El workflow corre al actualizar la rama principal, manualmente y cada 15 minutos
 ## Flujo para jugadores y administrador
 
 1. El jugador abre la página, elige **Crear asignación**, selecciona su nombre y distribuye el presupuesto. La interfaz exige 8 acciones, entre 5% y 30% por acción y exactamente 100% en total.
-2. Descarga el archivo JSON y se lo envía al administrador. Descargarlo **no** aplica el cambio.
+2. Descarga el archivo JSON y se lo envía al administrador, o abre un PR para añadirlo a `submissions` sin cambiar su nombre. Descargarlo o abrir el PR **no** aplica el cambio.
 3. El administrador revisa que venga del jugador correcto y lo sube, sin cambiar su nombre, a la carpeta `submissions` de la rama principal. Ejemplo: `submissions/Sari-initial.json`. Solo el administrador debe tener permisos de escritura; no hay autenticación de jugadores.
 4. El workflow valida nuevamente el archivo y obtiene precios. Si todo es correcto guarda un registro en `data/history.json` y publica el tablero. Verifica que la ejecución haya terminado correctamente. Si falla, no se acepta la solicitud ni se publican precios inventados: corrige el problema y ejecuta el workflow de nuevo.
 5. Para el único rebalanceo, el jugador vuelve a crear su distribución desde su portafolio y envía el archivo `Sari-rebalance.json` (o el nombre correspondiente). El administrador lo sube de la misma manera. El valor total anterior se calcula con los mismos precios que sirven como nueva base.
