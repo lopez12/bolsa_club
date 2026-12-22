@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "participant": "Beto",
+  "kind": "initial",
+  "allocations": {
+    "UPS": "6",
+    "JNJ": "5",
+    "AVGO": "23",
+    "AMZN": "22",
+    "NOW": "11",
+    "ORCL": "14",
+    "GMEXICOB.MX": "14",
+    "AMXB.MX": "5"
+  }
+}

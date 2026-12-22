@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "participant": "Diego",
+  "kind": "initial",
+  "allocations": {
+    "PFE": "30",
+    "KHC": "30",
+    "NVDA": "8",
+    "GOOGL": "9",
+    "LULU": "5",
+    "LVS": "5",
+    "ASURB.MX": "5",
+    "HERDEZ.MX": "8"
+  }
+}
