@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "participant": "Arturo",
+  "kind": "initial",
+  "allocations": {
+    "CVX": "11",
+    "KO": "10",
+    "NFLX": "15",
+    "AAPL": "25",
+    "COIN": "13",
+    "BA": "8",
+    "GCARSOA1.MX": "8",
+    "BIMBOA.MX": "10"
+  }
+}

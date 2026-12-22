@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "participant": "Sari",
+  "kind": "initial",
+  "allocations": {
+    "XOM": "15",
+    "T": "10",
+    "MSFT": "22",
+    "WMT": "18",
+    "NVO": "10",
+    "ADBE": "8",
+    "FEMSAUBD.MX": "12",
+    "CEMEXCPO.MX": "5"
+  }
+}
